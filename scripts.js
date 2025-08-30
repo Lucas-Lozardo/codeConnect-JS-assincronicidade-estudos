@@ -68,3 +68,14 @@ listaTags.addEventListener("click", (evento) =>{
     }
 })
 
+
+//CRIANDO LISTA DE TAGS DISPONÍVEIS
+const tagsDisponiveis = ["Front-end", "Programação", "Data Science", "Full-stack", "HTML", "CSS", "JavaScript"];
+
+async function verificarTagsDisponiveis(tagText){
+    return new Promise((resolve) =>{
+        setTimeout(() => { resolve(tagsDisponiveis.includes(tagText))}, 1000)
+    })
+}
+
+
