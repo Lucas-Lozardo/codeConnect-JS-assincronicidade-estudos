@@ -8,11 +8,11 @@ uploadBtn.addEventListener("click", () => {
 })
 
 
-function lerConteudoDoArquivo(arquivo){
+function lerConteudoDoArquivo(arquivo) {
     return new Promise((resolve, reject) => {
         const leitor = new FileReader;
         leitor.onload = () => {
-            resolve({ url: leitor.result, nome: arquivo.name})
+            resolve({ url: leitor.result, nome: arquivo.name })
         }
 
         leitor.onerror = () => {
@@ -36,33 +36,18 @@ inputUpload.addEventListener("change", async (evento) => {
             const conteudoDoArquivo = await lerConteudoDoArquivo(arquivo);
             imagemPrincipal.src = conteudoDoArquivo.url;
             nomeDaImagem.textContent = conteudoDoArquivo.nome;
-        } catch (erro) {
+        } catch (error) {
             console.error("Erro na leitura do arquivo");
         }
     }
 })
 
 
-//ADICIONAR TAGS NO PROJETO
-const inputTags = document.getElementById("input-tags");
+//REMOVER TAGS NO PROJETO
 const listaTags = document.getElementById("lista-tags");
 
-inputTags.addEventListener("keypress", (evento) => {
-    if(evento.key === "Enter"){
-        evento.preventDefault();
-        const tagText = inputTags.value.trim();
-        if (tagText !== "") {
-            const tagNova = document.createElement("li");
-            tagNova.innerHTML = `<p>${tagText}</p> <img src="./img/close-black.svg" class="remove-tag">`;
-            listaTags.appendChild(tagNova);
-            inputTags.value = "";
-        }
-    }
-})
-
-//REMOVER TAGS NO PROJETO
-listaTags.addEventListener("click", (evento) =>{
-    if(evento.target.classList.contains("remove-tag")){
+listaTags.addEventListener("click", (evento) => {
+    if (evento.target.classList.contains("remove-tag")) {
         const tagQueQueremosRemover = evento.target.parentElement;
         listaTags.removeChild(tagQueQueremosRemover);
     }
@@ -72,10 +57,36 @@ listaTags.addEventListener("click", (evento) =>{
 //CRIANDO LISTA DE TAGS DISPONÍVEIS
 const tagsDisponiveis = ["Front-end", "Programação", "Data Science", "Full-stack", "HTML", "CSS", "JavaScript"];
 
-async function verificarTagsDisponiveis(tagText){
-    return new Promise((resolve) =>{
-        setTimeout(() => { resolve(tagsDisponiveis.includes(tagText))}, 1000)
+async function verificarTagsDisponiveis(tagText) {
+    return new Promise((resolve) => {
+        setTimeout(() => { resolve(tagsDisponiveis.includes(tagText)) }, 1000)
     })
 }
 
+
+//ADICIONAR TAGS NO PROJETO
+const inputTags = document.getElementById("input-tags");
+
+inputTags.addEventListener("keypress", async (evento) => {
+    if (evento.key === "Enter") {
+        evento.preventDefault();
+        const tagText = inputTags.value.trim();
+        if (tagText !== "") {
+            try {
+                const tagExist = await verificarTagsDisponiveis(tagText);
+                if (tagExist) {
+                    const tagNova = document.createElement("li");
+                    tagNova.innerHTML = `<p>${tagText}</p> <img src="./img/close-black.svg" class="remove-tag">`;
+                    listaTags.appendChild(tagNova);
+                    inputTags.value = "";
+                } else {
+                    alert("Tag inexistente");
+                }
+            } catch (error) {
+                console.error("Erro ao verificar a existência da tag");
+                alert("Erro ao verificar a existência da tag");
+            }
+        }
+    }
+})
 
