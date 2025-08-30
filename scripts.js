@@ -91,18 +91,54 @@ inputTags.addEventListener("keypress", async (evento) => {
 })
 
 
+//SIMULACAO DE ENVIO DO FORMULÁRIO AO BANCO DE DADOS
+async function publicarProjeto(nomeDoProjeto, descricaoDoProjeto, tagsProjeto) {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            const deuCerto = Math.random() > 0.5;
+
+            if (deuCerto) {
+                resolve("Projeto Publicado com sucesso!")
+            } else {
+                reject("Erro ao Publicar o projeto!")
+            }
+        }, 2000)
+    })
+
+}
+
+
 //DADOS DO PROJETO
 const botaoPublicar = document.querySelector(".botao-publicar");
 
-botaoPublicar.addEventListener("click", (evento) => {
+botaoPublicar.addEventListener("click", async (evento) => {
     evento.preventDefault();
 
     const nomeDoProjeto = document.getElementById("nome").value;
     const descricaoDoProjeto = document.getElementById("descricao").value;
     const tagsProjeto = Array.from(listaTags.querySelectorAll("p")).map((tag) => tag.textContent);
 
-    console.log(nomeDoProjeto);
-    console.log(descricaoDoProjeto);
-    console.log(tagsProjeto);
+    try {
+        const resultado = await publicarProjeto(nomeDoProjeto, descricaoDoProjeto, tagsProjeto)
+        console.log(resultado)
+        alert.log(resultado)
+    } catch (error) {
+        console.log("Deu errado: ", error);
+        alert("Deu errado!");
+    }
 })
 
+
+//LIMPAR FORMULÁRIO
+const botaoDescartar = document.querySelector(".botao-descartar")
+
+botaoDescartar.addEventListener("click", (evento) => {
+    evento.preventDefault();
+    const formulario = document.querySelector("form");
+    formulario.reset();
+
+    imagemPrincipal.src = "./img/imagem1.png";
+    nomeDaImagem.textContent = "image_projeto.png";
+
+    listaTags.innerHTML = "";
+})
