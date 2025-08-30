@@ -24,6 +24,7 @@ function lerConteudoDoArquivo(arquivo){
 }
 
 
+//vISUALIZAR IMAGENS NO PROJETO
 const imagemPrincipal = document.querySelector(".main-imagem");
 const nomeDaImagem = document.querySelector(".container-imagem-nome p");
 
@@ -40,3 +41,30 @@ inputUpload.addEventListener("change", async (evento) => {
         }
     }
 })
+
+
+//ADICIONAR TAGS NO PROJETO
+const inputTags = document.getElementById("input-tags");
+const listaTags = document.getElementById("lista-tags");
+
+inputTags.addEventListener("keypress", (evento) => {
+    if(evento.key === "Enter"){
+        evento.preventDefault();
+        const tagText = inputTags.value.trim();
+        if (tagText !== "") {
+            const tagNova = document.createElement("li");
+            tagNova.innerHTML = `<p>${tagText}</p> <img src="./img/close-black.svg" class="remove-tag">`;
+            listaTags.appendChild(tagNova);
+            inputTags.value = "";
+        }
+    }
+})
+
+//REMOVER TAGS NO PROJETO
+listaTags.addEventListener("click", (evento) =>{
+    if(evento.target.classList.contains("remove-tag")){
+        const tagQueQueremosRemover = evento.target.parentElement;
+        listaTags.removeChild(tagQueQueremosRemover);
+    }
+})
+
